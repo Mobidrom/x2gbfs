@@ -1,0 +1,13 @@
+annotations:
+  org.opencontainers.image.source: https://github.com/mobidrom/x2gbfs
+apiVersion: v2
+dependencies:
+- name: mobidp-base-importer-chart
+  repository: oci://ghcr.io/mobidrom/mobidp-devops
+  version: 1.0.1
+description: Importer for Mikar GBFS data
+maintainers:
+- email: arthurlio.nguetsa@mobidrom.nrw
+  name: Arthurlio Donkeng Nguetsa
+name: x2gbfs-mikar-importer
+version: 1.0.0
