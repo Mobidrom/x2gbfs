@@ -4,10 +4,10 @@ apiVersion: v2
 dependencies:
 - name: mobidp-base-importer-chart
   repository: oci://ghcr.io/mobidrom/mobidp-devops
-  version: 0.5.2
+  version: 1.3.0
 description: Importer for cambio GBFS data
 maintainers:
 - email: john.funk@mobidrom.nrw
   name: John Funk
 name: x2gbfs-cambio-importer
-version: 1.0.0
+version: 1.0.1

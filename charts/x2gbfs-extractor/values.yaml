@@ -14,7 +14,7 @@ mobidp-base-importer-chart:
       registry: "ghcr.io"
       repository: "mobidrom/x2gbfs"
       name: "x2gbfs-extractor"
-      tag: "0.2.0"
+      tag: "0.3.0"
     allowTrafficTo:
       - "external"
     command: ["/bin/sh", "-c"]
