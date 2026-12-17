@@ -379,7 +379,7 @@ class FleetsterProvider(BaseProvider):
         if 'navigation' in extended_properties and extended_properties['navigation'] is True:
             accessories.append('navigation')
         transmission = fleetster_vehicle.get('transmission')
-        if transmission in ['automatic', 'manuel']:
+        if transmission in ['automatic', 'manual']:
             accessories.append(transmission)
         if len(accessories) > 0:
             gbfs_vehicle_type['vehicle_accessories'] = accessories

@@ -31,6 +31,14 @@ class MikarProvider(FleetsterProvider):
     def __init__(self, feed_config: dict[str, Any], api):
         super().__init__(feed_config, api)
 
+    def _extract_vehicle_and_type(self, fleetster_vehicle: Dict[str, Any]) -> Tuple[Dict, Dict]:
+        gbfs_vehicle, gbfs_vehicle_type = super()._extract_vehicle_and_type(fleetster_vehicle)
+        # TEMPORARY: the MobiDP systemadapter (gbfs-converter <= 1.4.1) can't map any
+        # vehicle_accessories value and rejects the whole dataset with a 422.
+        # Remove once gbfs-converter 1.4.2 is deployed.
+        gbfs_vehicle_type.pop('vehicle_accessories', None)
+        return gbfs_vehicle, gbfs_vehicle_type
+
     def _default_pricing_plan_id(self, vehicle: Dict) -> str:
         """
         Maps mikar's vehicle categories to pricing plans (provided via config).
