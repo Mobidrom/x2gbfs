@@ -314,6 +314,28 @@ class FleetsterProvider(BaseProvider):
 
         return gbfs_station_infos_map, gbfs_station_status_map
 
+    def load_stations_and_vehicles(
+        self, default_last_reported: int
+    ) -> Tuple[Optional[Dict], Optional[Dict], Optional[Dict], Optional[Dict]]:
+        """
+        Loads stations and vehicles and sets each vehicle's lat/lon to its station's coordinates.
+
+        GBFS only requires lat/lon for vehicles without station_id, but some consumers
+        expect coordinates for every vehicle, so we provide them for station-based vehicles too.
+        """
+        station_infos_map, station_status_map, vehicle_types_map, vehicles_map = super().load_stations_and_vehicles(
+            default_last_reported
+        )
+
+        if vehicles_map and station_infos_map:
+            for vehicle in vehicles_map.values():
+                station = station_infos_map.get(vehicle.get('station_id'))
+                if station:
+                    vehicle['lat'] = station['lat']
+                    vehicle['lon'] = station['lon']
+
+        return station_infos_map, station_status_map, vehicle_types_map, vehicles_map
+
     def _vehicle_type_id(self, fleetster_vehicle: Dict[str, Any]):
         normalized_brand = self._normalize_brand(fleetster_vehicle['brand'])
         normalized_model = self._normalize_model(fleetster_vehicle['model'])
